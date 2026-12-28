@@ -1,7 +1,7 @@
 /* ============================================================
  * data.js —— 葛雪峰 · AIGC 视觉设计师 作品集「内容层」
- * 四个能力板块 + 十三条案例线（含电商详情页、AI 视频、数字人口播、
- * 商业海报、48.7s 卡点广告、五时辰光影与游戏活动 KV）。
+ * 四个能力板块 + 十四条案例线（含电商详情页、AI 视频、数字人口播、
+ * 商业海报、48.7s 卡点广告、五时辰光影、游戏活动 KV 与古风 AI 漫剧）。
  * ============================================================ */
 window.PORTFOLIO = {
 
@@ -25,7 +25,7 @@ window.PORTFOLIO = {
 
   /* ---------- 2. Hero 数据 ---------- */
   stats: [
-    { num: "4",    label: "能力板块 · 13 条案例线" },
+    { num: "4",    label: "能力板块 · 14 条案例线" },
     { num: "7年+", label: "视觉设计经验" },
     { num: "3年+", label: "AIGC 生产链路" }
   ],
@@ -98,6 +98,13 @@ window.PORTFOLIO = {
       title: "菠萝啤卡点广告 · 五幕叙事",
       note: "48.7s 竖版广告（1080×1920 / 30fps）：暗室→城市巨罐→河谷→南极→喝一口→定格。五幕单镜头连续运动、硬切方向对齐，逐段独立质检",
       tag: "AI VIDEO"
+    },
+    {
+      type: "image",
+      src: "assets/renzuzhuan/renzuzhuan_poster.jpg",
+      title: "人祖传 · 卷一 · 古风神话 AI 漫剧",
+      note: "59.6s 16:9 横屏漫剧（1920×1080 / 24fps）：青年→中年→暮年跨年龄同人 SPEC 锁脸 + 10 镜叙事 + Pika H3 6 步音画同步，全本机 20G 显存跑通",
+      tag: "AI DRAMA"
     }
   ],
 
@@ -319,6 +326,15 @@ window.PORTFOLIO = {
       cover: "assets/gamekv/kv-main.png",
       href: "case-gamekv.html",
       tags: ["对标调研", "3D 黏土风", "三版纠错"]
+    },
+    {
+      num: "14",
+      kicker: "AI ANIME DRAMA · 16:9 WIDESCREEN",
+      title: "人祖传 · 卷一 · 古风神话 AI 漫剧",
+      desc: "59.6s 16:9 横屏古风神话漫剧 Demo（1920×1080 / 24fps）：通过 SPEC 身份锚点与青年/暮年双母版多参考，锁定跨越青年、中年微霜到暮年白发的同一张脸与左颧旧疤；本机 Pika H3 Flex 6 步音画同出 + 沧桑旁白分层混音 + ASS 字幕，全本地零积分 10 镜交付。",
+      cover: "assets/renzuzhuan/renzuzhuan_poster.jpg",
+      href: "case-renzuzhuan.html",
+      tags: ["AI 漫剧", "跨年龄锁脸", "16:9 音画同步"]
     }
   ],
 

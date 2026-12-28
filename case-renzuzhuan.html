@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人祖传 · 卷一 ｜ 16:9 古风神话 AI 漫剧 ｜ 葛雪峰 AIGC 作品集</title>
+<meta name="description" content="59.6 秒 16:9 横屏古风神话 AI 漫剧 Demo：青年→中年→暮年跨年龄同人 SPEC 锁定，Qwen-Image-2.1 双母版多参考生成 10 镜首帧，Pika H3 Flex 6 步音画同步，edge-tts 旁白与 ffmpeg 分层混音封装 1080p 成片。">
+<meta property="og:title" content="人祖传 · 卷一 ｜ 16:9 古风神话 AI 漫剧 ｜ 葛雪峰 AIGC 作品集">
+<meta property="og:description" content="59.6 秒 16:9 横屏古风神话 AI 漫剧 Demo：青年到暮年跨年龄同人锁脸 + 10 镜电影叙事 + 音画同步与分层混音。">
+<meta property="og:image" content="https://letrongbinht8406-dev.github.io/zuopinji/assets/renzuzhuan/renzuzhuan_poster.jpg">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.p-hero{padding:130px 0 70px;background:radial-gradient(900px 480px at 15% 10%,rgba(220,170,90,.16),transparent 60%),radial-gradient(800px 400px at 85% 30%,rgba(210,70,60,.12),transparent 60%),#08090d;border-bottom:1px solid var(--line)}
+.p-back{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;text-decoration:none;margin-bottom:34px}
+.p-back:hover{color:var(--text)}
+.p-kick{font-size:12px;letter-spacing:.28em;color:var(--accent-3);text-transform:uppercase;margin-bottom:18px}
+.p-hero h1{font-size:clamp(34px,5vw,60px);line-height:1.12;margin:0 0 20px;font-weight:800}
+.p-hero h1 em{font-style:normal;background:linear-gradient(100deg,#e8c589,#d95b43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-sub{font-size:16px;color:var(--muted);max-width:860px;line-height:1.8;margin:0 0 36px}
+.p-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:980px}
+.p-meta div{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.p-meta b{display:block;font-size:11px;letter-spacing:.18em;color:var(--accent-3);margin-bottom:9px}
+.p-meta span{font-size:14px;color:#c9cfde;line-height:1.6}
+.p-sec{padding:74px 0}
+.p-sec.alt{background:#0b0d13;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-h{font-size:11.5px;letter-spacing:.24em;color:var(--accent-3);margin-bottom:14px}
+.p-sec h2{font-size:clamp(22px,3vw,34px);margin:0 0 14px}
+.p-lead{color:var(--muted);font-size:14.5px;line-height:1.85;max-width:900px;margin:0 0 34px}
+.player-wide{max-width:960px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05060a}
+.player-wide video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.player-wide .cap{padding:14px 18px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.masters{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.master{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);break-inside:avoid;page-break-inside:avoid}
+.master img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.master div{padding:16px 18px}
+.master b{display:block;color:var(--accent-3);font-size:12px;letter-spacing:.1em;margin-bottom:6px}
+.master span{font-size:13.5px;color:#c2c8d8;line-height:1.7}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);break-inside:avoid;page-break-inside:avoid}
+.shot img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+.shot div{padding:14px 16px}
+.shot b{display:block;color:var(--accent-3);font-size:11.5px;letter-spacing:.1em;margin-bottom:6px}
+.shot span{font-size:13px;color:#c2c8d8;line-height:1.65}
+table.rules{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:20px}
+table.rules th,table.rules td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;line-height:1.65}
+table.rules th{color:var(--accent-3);font-weight:500;white-space:nowrap}
+table.rules td{color:#b9c0d0}
+.q{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.q div{padding:24px 18px;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--panel);break-inside:avoid;page-break-inside:avoid}
+.q b{display:block;font-size:26px;color:var(--accent-3);margin-bottom:6px}
+.q span{font-size:12.5px;color:var(--muted)}
+.p-foot{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted-2);font-size:12.5px}
+.p-foot .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.p-meta,.masters,.shots{grid-template-columns:1fr}}
+@media(max-width:520px){.q{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<section class="p-hero">
+  <div class="container">
+    <a class="p-back" href="index.html">← 返回作品集首页</a>
+    <div class="p-kick">AI ANIME DRAMA · 16:9 WIDESCREEN · CHARACTER CONSISTENCY</div>
+    <h1>人祖传 · 卷一 · <em>古风神话 AI 漫剧</em></h1>
+    <p class="p-sub">基于经典故事《人祖传·卷一》独立打造的 59.6 秒 16:9 横屏古风神话漫剧 Demo。全片跨越「青年 → 中年微霜 → 暮年枯槁」三个年龄段，通过 SPEC 身份锁定与青年/暮年双母版多参考驱动，确保十镜同人骨相与左颧旧疤高度贯通；全部画面与视频在本机 RTX 3080 20G 零云端积分跑通交付。</p>
+    <div class="p-meta">
+      <div><b>成片规格</b><span>59.59s · 1920×1080（16:9）· 24fps</span></div>
+      <div><b>锁人方法</b><span>SPEC 锚点 + 青年/暮年双母版参考</span></div>
+      <div><b>生成管线</b><span>Qwen-Image-2.1 + Pika H3 Flex 6 步</span></div>
+      <div><b>后期封装</b><span>edge-tts 旁白 + ffmpeg 分层混音/ASS 字幕</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="container">
+    <div class="p-h">01 / FINAL CUT</div>
+    <h2>16:9 横屏完整成片 · 59.6 秒</h2>
+    <p class="p-lead">四幕十镜起承转合：蛮荒困境 → 青春换力量蛊 → 中年换智慧蛊 → 暮年被弃陷死局 → 把心交给微弱白光「希望蛊」破暗溃兽。原生环境音（风雪/兽吼/火焰/圣光）与沧桑古风旁白分层混音，片尾带电影级渐隐与中性尾标。</p>
+    <div class="player-wide">
+      <video src="assets/renzuzhuan/renzuzhuan_60s.mp4" poster="assets/renzuzhuan/renzuzhuan_poster.jpg" controls preload="metadata">您的浏览器不支持 video 标签。</video>
+      <div class="cap"><span>《人祖传 · 卷一》｜ 1280×720 Web 预览版（母版 1920×1080 24fps H.264 + faststart）</span><span>片长 59.59s · 10 镜全链路</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec alt">
+  <div class="container">
+    <div class="p-h">02 / CHARACTER SPEC &amp; MASTERS</div>
+    <h2>跨年龄同人锁定：双定调母版</h2>
+    <p class="p-lead">不靠固定 seed 硬碰，而是先写死可见身体特征 SPEC（方正高颧骨、浓直剑眉、左颧斜向鼻梁的旧爪痕伤疤、残破粗麻兽皮斜肩裹袍），用 Qwen-Image-2.1 生成青年与暮年两张 1344×768 横屏基准母版，再作为参考图输入 TextEncodeQwenImage21GH 锁死全部 10 镜。</p>
+    <div class="masters">
+      <figure class="master"><img src="assets/renzuzhuan/master_01_youth.jpg" alt="青年人祖定调母版" loading="lazy"><div><b>母版 A · 青年人祖（镜 2–5 基准）</b><span>25 岁东方青年骨相，左颧旧爪痕伤疤，凌乱黑发与粗麻兽皮袍；掌心托起炽烈赤铜「力量蛊」，定调冷青月光与赤红暖光的戏剧反差。</span></div></figure>
+      <figure class="master"><img src="assets/renzuzhuan/master_02_elder.jpg" alt="暮年人祖定调母版" loading="lazy"><div><b>母版 B · 暮年人祖（镜 6–10 基准）</b><span>70 岁枯槁白发白须，保留同一高颧骨框架与左颧旧疤；四周红瞳困境兽群合围，掌心悬浮米粒大的微弱暖白「希望蛊」成为全图唯一纯净光源。</span></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="container">
+    <div class="p-h">03 / TEN SHOTS</div>
+    <h2>十镜分镜 · 锁人关键帧全览</h2>
+    <p class="p-lead">镜 1 发现提前出现力量蛊后即刻定点返修为纯粹洪荒兽潮空镜；其余 9 镜均从双母版一次锁人直出，完整覆盖「起（1–2）→ 承（3–5）→ 转（6–7）→ 合（8–10）」四幕结构。</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/renzuzhuan/shot_01.jpg" alt="镜01 蛮荒兽潮" loading="lazy"><div><b>01 · 蛮荒困境（02.2s–07.4s）</b><span>洪荒雷云黑岩大远景俯拍，无数黑烟枯骨困境凶兽潜行涌动，遍地暗红兽瞳定调压迫感。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_02.jpg" alt="镜02 青年躲避" loading="lazy"><div><b>02 · 走投无路（07.4s–12.5s）</b><span>青年人祖紧贴黑岩缝隙喘息窥视，右侧暗雾中庞大红瞳凶兽低吼逼近。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_03.jpg" alt="镜03 献青春供养力量蛊" loading="lazy"><div><b>03 · 献青春换力量（12.5s–17.7s）</b><span>半跪托起赤铜甲壳「力量蛊」，熔岩赤光映亮决绝眼神，下颌微收接纳力量。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_04.jpg" alt="镜04 挥拳轰碎困境" loading="lazy"><div><b>04 · 力战无穷兽潮（17.7s–22.9s）</b><span>赤焰重拳正面轰碎扑来凶兽，但后景密密麻麻红瞳兽潮无穷无尽，引出力量局限。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_05.jpg" alt="镜05 中年献智慧蛊" loading="lazy"><div><b>05 · 中年供养智慧蛊（22.9s–28.0s）</b><span>鬓角初生微霜、目光沉稳深邃；手持火把，幽蓝琉璃神蝶「智慧蛊」停落眉心前。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_06.jpg" alt="镜06 力量智慧飞离" loading="lazy"><div><b>06 · 暮年被弃（28.0s–33.2s）</b><span>人祖年老枯槁伸手挽留，赤红力量蛊与幽蓝智慧蛊冷漠振翅高飞，消散于黑夜。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_07.jpg" alt="镜07 绝境合围" loading="lazy"><div><b>07 · 绝境重临（33.2s–38.4s）</b><span>高空俯拍瘫倒荒石的白发老人，十余头暗红兽瞳凶兽 360° 形成绝望死圈。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_08.jpg" alt="镜08 捧起希望微光" loading="lazy"><div><b>08 · 微光入眼（38.4s–44.2s）</b><span>5.88s 呼吸长镜：含泪老人凝视掌心米粒大小的纯净暖白「希望蛊」，给足情绪停顿。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_09.jpg" alt="镜09 将微光按入心口" loading="lazy"><div><b>09 · 交心（44.2s–50.1s）</b><span>闭目含泪、合拢枯手将微光按入心房，柔和暖白与淡金圣光开始从指缝漫溢。</span></div></figure>
+      <figure class="shot"><img src="assets/renzuzhuan/shot_10.jpg" alt="镜10 希望破暗溃兽" loading="lazy"><div><b>10 · 希望破暗（50.1s–56.0s）</b><span>万丈圣白金辉撕裂苍穹，困境兽群惊恐化烟溃逃，老人浴光仰望，黑屏落字收尾。</span></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec alt">
+  <div class="container">
+    <div class="p-h">04 / PIPELINE &amp; QC</div>
+    <h2>工业化漫剧全链路与可核验数据</h2>
+    <p class="p-lead">从文本拆解、跨年龄同人资产锁定到音画生成与精剪封装，全流程本地可复现。旁白按每镜真实时长做了微语速贴合与首尾呼吸留白，彻底杜绝截字。</p>
+    <table class="rules">
+      <tr><th>环节</th><th>技术选型与做法</th><th>质检标准</th></tr>
+      <tr><td>① 剧本与分镜</td><td>拆解原著《人祖传·卷一》为 4 幕 10 镜 16:9 电影分镜（常规镜 124 帧 / 高潮镜 141 帧）</td><td>情感节奏递进清晰；前 7 镜与后 3 镜高潮时长区分明确</td></tr>
+      <tr><td>② 锁人关键帧</td><td>Qwen-Image-2.1 + TextEncodeQwenImage21GH 多参考，固定骨相 SPEC 与左颧旧疤</td><td>镜 1 剧透力量蛊后定点重绘；10 镜无手部/面部崩坏</td></tr>
+      <tr><td>③ 视频音画生成</td><td>本机 Pika H3 Flex Ref2VA（6 步 LCM + ManualSigmas + CFG 1.0），逐镜生成 1280×704@24fps</td><td>抽帧逐段核验动态连续性与角色不漂移，10 镜 0 废片</td></tr>
+      <tr><td>④ 旁白与分层混音</td><td>edge-tts 沧桑男声（zh-CN-YunjianNeural）+ ffmpeg adelay/atempo 贴合 + 原生环境音混音</td><td>音轨无爆音、旁白 0 截字，环境声前景与人声层次清晰</td></tr>
+      <tr><td>⑤ 封装与字幕</td><td>PIL 制作 1920×1080 暗金片头/片尾（中性尾标 AIGC·四月）+ ASS 电影宽屏字幕烧录</td><td>ffprobe 实测 59.59s / 1920×1080 / 24fps / 44.14MB</td></tr>
+    </table>
+    <div class="q" style="margin-top:34px">
+      <div><b>59.59s</b><span>1080p 成片总时长</span></div>
+      <div><b>10 镜</b><span>青年→中年→暮年贯通</span></div>
+      <div><b>100%</b><span>本机 20G 显存零积分跑通</span></div>
+      <div><b>0</b><span>废片 / 截字 / 穿帮帧</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="p-foot">
+  <div class="container">
+    <a class="p-back" style="margin:0" href="index.html">← 返回作品集首页</a>
+    <span class="mono">GE XUEFENG · AIGC VISUAL DESIGNER · PORTFOLIO</span>
+  </div>
+</footer>
+</body>
+</html>
